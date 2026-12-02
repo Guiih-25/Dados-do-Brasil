@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dados do Brasil</title>
+  <meta name="description" content="Consulte estados e municípios, feriados nacionais, CEP, CNPJ e bancos do Brasil usando dados públicos do IBGE e da BrasilAPI.">
+  <meta name="theme-color" content="#0e2238">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <h1 class="site-title">
+        <a class="brand" href="#localidades">
+          <img src="assets/logo.svg" alt="Logotipo do Dados do Brasil: quadrados coloridos que formam o mapa do país" width="44" height="44">
+          <span class="brand__name">Dados do Brasil</span>
+        </a>
+      </h1>
+      <p class="site-header__lead">Estados, feriados, CEP, CNPJ e bancos em um só lugar, com dados públicos.</p>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Seções do site">
+    <ul>
+      <li><a href="#localidades">Estados e municípios</a></li>
+      <li><a href="#feriados">Feriados</a></li>
+      <li><a href="#cep">CEP</a></li>
+      <li><a href="#cnpj">CNPJ</a></li>
+      <li><a href="#bancos">Bancos</a></li>
+    </ul>
+  </nav>
+
+  <main id="conteudo" class="site-main" tabindex="-1">
+    <noscript>
+      <p class="state state--error">Este site precisa de JavaScript para consultar as APIs. Ative o JavaScript no navegador e recarregue a página.</p>
+    </noscript>
+
+    <!-- Estados e municípios (IBGE) -->
+    <section class="panel" id="painel-localidades" aria-labelledby="titulo-localidades" hidden>
+      <header class="panel__head">
+        <h2 id="titulo-localidades" tabindex="-1">Estados e municípios</h2>
+        <p>Escolha um estado no mapa ou na lista. Depois, procure um município e veja a região a que ele pertence.</p>
+      </header>
+
+      <div class="loc-layout">
+        <div class="loc-map">
+          <div id="mapa-estados" class="tilemap" role="group" aria-label="Mapa em grade dos estados do Brasil"></div>
+          <ul class="legend" aria-label="Cores das regiões">
+            <li><span class="legend__swatch" data-regiao="N"></span>Norte</li>
+            <li><span class="legend__swatch" data-regiao="NE"></span>Nordeste</li>
+            <li><span class="legend__swatch" data-regiao="CO"></span>Centro-Oeste</li>
+            <li><span class="legend__swatch" data-regiao="SE"></span>Sudeste</li>
+            <li><span class="legend__swatch" data-regiao="S"></span>Sul</li>
+          </ul>
+          <div id="estados-status" class="status"></div>
+        </div>
+
+        <div class="loc-detail">
+          <form class="selects" id="form-localidades" novalidate>
+            <div class="field">
+              <label for="select-estado">Estado</label>
+              <select id="select-estado" disabled>
+                <option value="">Carregando estados…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="select-municipio">Município</label>
+              <select id="select-municipio" disabled>
+                <option value="">Escolha um estado primeiro</option>
+              </select>
+            </div>
+          </form>
+
+          <div id="municipios-status" class="status"></div>
+          <div id="estado-ficha" aria-live="polite"></div>
+          <div id="municipio-ficha" aria-live="polite"></div>
+
+          <div id="municipios-bloco" class="municipios" hidden>
+            <h3 id="titulo-municipios">Municípios do estado</h3>
+            <div class="field">
+              <label for="municipio-filtro">Filtrar municípios pelo nome</label>
+              <input id="municipio-filtro" type="search" autocomplete="off" placeholder="Digite parte do nome">
+            </div>
+            <p id="municipios-contagem" class="counter" aria-live="polite"></p>
+            <div id="municipios-lista"></div>
+            <button type="button" id="municipios-mais" class="btn btn--ghost" hidden>Mostrar mais</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feriados nacionais (BrasilAPI) -->
+    <section class="panel" id="painel-feriados" aria-labelledby="titulo-feriados" hidden>
+      <header class="panel__head">
+        <h2 id="titulo-feriados" tabindex="-1">Feriados nacionais</h2>
+        <p>Veja as datas de um ano, o dia da semana de cada uma e quantas caem de segunda a sexta.</p>
+      </header>
+
+      <form class="toolbar" id="feriados-form" novalidate>
+        <div class="field">
+          <label for="feriados-ano">Ano</label>
+          <input id="feriados-ano" name="ano" type="number" inputmode="numeric" min="1900" max="2199" required aria-describedby="feriados-erro">
+          <p class="field__error" id="feriados-erro" role="alert"></p>
+        </div>
+        <button class="btn" type="submit">Buscar feriados</button>
+        <div class="toolbar__steps">
+          <button class="btn btn--ghost" type="button" data-passo="-1">Ano anterior</button>
+          <button class="btn btn--ghost" type="button" data-passo="1">Próximo ano</button>
+        </div>
+        <div class="field">
+          <label for="feriados-mes">Mês</label>
+          <select id="feriados-mes" name="mes"></select>
+        </div>
+      </form>
+
+      <div id="feriados-status" class="status"></div>
+      <div id="feriados-resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- CEP (BrasilAPI) -->
+    <section class="panel" id="painel-cep" aria-labelledby="titulo-cep" hidden>
+      <header class="panel__head">
+        <h2 id="titulo-cep" tabindex="-1">Consulta de CEP</h2>
+        <p>Digite um CEP para ver rua, bairro e cidade. Quando a API informa as coordenadas, você também abre o local no mapa.</p>
+      </header>
+
+      <form class="toolbar" id="cep-form" novalidate>
+        <div class="field field--grow">
+          <label for="cep-input">CEP</label>
+          <input id="cep-input" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" required aria-describedby="cep-ajuda cep-erro">
+          <p class="field__hint" id="cep-ajuda">São 8 números. O hífen é opcional.</p>
+          <p class="field__error" id="cep-erro" role="alert"></p>
+        </div>
+        <button class="btn" type="submit">Consultar CEP</button>
+        <button class="btn btn--ghost" type="button" id="cep-exemplo">Usar um exemplo</button>
+      </form>
+
+      <div id="cep-status" class="status"></div>
+      <div id="cep-resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- CNPJ (BrasilAPI) -->
+    <section class="panel" id="painel-cnpj" aria-labelledby="titulo-cnpj" hidden>
+      <header class="panel__head">
+        <h2 id="titulo-cnpj" tabindex="-1">Consulta de CNPJ</h2>
+        <p>Veja os dados públicos de uma empresa registrada na Receita Federal: nome, situação, atividade e endereço.</p>
+      </header>
+
+      <form class="toolbar" id="cnpj-form" novalidate>
+        <div class="field field--grow">
+          <label for="cnpj-input">CNPJ</label>
+          <input id="cnpj-input" name="cnpj" type="text" inputmode="text" autocomplete="off" maxlength="18" placeholder="00.000.000/0000-00" required aria-describedby="cnpj-ajuda cnpj-erro">
+          <p class="field__hint" id="cnpj-ajuda">São 14 caracteres. Pontos, barra e hífen são opcionais.</p>
+          <p class="field__error" id="cnpj-erro" role="alert"></p>
+        </div>
+        <button class="btn" type="submit">Consultar CNPJ</button>
+        <button class="btn btn--ghost" type="button" id="cnpj-exemplo">Usar um exemplo</button>
+      </form>
+
+      <div id="cnpj-status" class="status"></div>
+      <div id="cnpj-resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- Bancos (BrasilAPI) -->
+    <section class="panel" id="painel-bancos" aria-labelledby="titulo-bancos" hidden>
+      <header class="panel__head">
+        <h2 id="titulo-bancos" tabindex="-1">Bancos do Brasil</h2>
+        <p>Procure uma instituição pelo nome, pelo código de compensação ou pelo ISPB.</p>
+      </header>
+
+      <form class="toolbar" id="bancos-form" novalidate>
+        <div class="field field--grow">
+          <label for="bancos-filtro">Buscar banco</label>
+          <input id="bancos-filtro" type="search" autocomplete="off" placeholder="Ex.: Itaú, 341 ou 60701190">
+        </div>
+      </form>
+
+      <div id="bancos-status" class="status"></div>
+      <p id="bancos-contagem" class="counter" aria-live="polite"></p>
+      <div id="bancos-resultado"></div>
+      <button type="button" id="bancos-mais" class="btn btn--ghost" hidden>Mostrar mais</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Os dados vêm da
+      <a href="https://servicodados.ibge.gov.br/api/docs/localidades" target="_blank" rel="noopener noreferrer">API de Localidades do IBGE<span class="sr-only"> (abre em nova aba)</span></a>
+      e da
+      <a href="https://brasilapi.com.br/docs" target="_blank" rel="noopener noreferrer">BrasilAPI<span class="sr-only"> (abre em nova aba)</span></a>.
+      Cada consulta é feita direto do seu navegador.
+    </p>
+  </footer>
+</body>
+</html>
