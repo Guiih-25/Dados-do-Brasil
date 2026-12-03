@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <rect width="48" height="48" rx="9" fill="#0E2238"/>
+  <!-- Quadrados que lembram o mapa em grade do Brasil, nas cores das cinco regiões -->
+  <rect x="16" y="7"  width="7" height="7" rx="1.6" fill="#8FD3A9"/>
+  <rect x="25" y="7"  width="7" height="7" rx="1.6" fill="#8FD3A9"/>
+  <rect x="7"  y="16" width="7" height="7" rx="1.6" fill="#8FD3A9"/>
+  <rect x="16" y="16" width="7" height="7" rx="1.6" fill="#8FD3A9"/>
+  <rect x="25" y="16" width="7" height="7" rx="1.6" fill="#FFB36B"/>
+  <rect x="34" y="16" width="7" height="7" rx="1.6" fill="#FFB36B"/>
+  <rect x="16" y="25" width="7" height="7" rx="1.6" fill="#F2DB6B"/>
+  <rect x="25" y="25" width="7" height="7" rx="1.6" fill="#8DB8F0"/>
+  <rect x="34" y="25" width="7" height="7" rx="1.6" fill="#8DB8F0"/>
+  <rect x="25" y="34" width="7" height="7" rx="1.6" fill="#D3A8E8"/>
+</svg>
